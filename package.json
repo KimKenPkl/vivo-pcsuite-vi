@@ -1,0 +1,36 @@
+{
+  "name": "vivo-pcsuite-vi",
+  "version": "2.0.0",
+  "description": "Bộ Việt hoá vivo PC Suite (bao gồm VClaw AI) — vá app.asar, locale Qt và module AI, không phân phối lại tệp gốc của vivo.",
+  "private": true,
+  "license": "MIT",
+  "author": "KimKen (Thầy Hoá Gia Lai)",
+  "contributors": [
+    "CheemsGalaxy (bản vá gốc)"
+  ],
+  "keywords": [
+    "vivo",
+    "pcsuite",
+    "vietnamese",
+    "localization",
+    "electron",
+    "asar",
+    "vclaw"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "validate": "node tools/validate.js",
+    "manifest": "node tools/build_manifest.js",
+    "audit": "node tools/audit_main.js && node tools/audit_vclaw.js",
+    "audit:main": "node tools/audit_main.js",
+    "audit:vclaw": "node tools/audit_vclaw.js",
+    "verify": "node tools/verify_install.js",
+    "patch:vclaw": "node core/vclaw/patch_vclaw.js",
+    "patch:vclaw:dry": "node core/vclaw/patch_vclaw.js --dry-run",
+    "patch:remote": "node core/vivocontrol/patch_vivocontrol.js",
+    "patch:remote:dry": "node core/vivocontrol/patch_vivocontrol.js --dry-run",
+    "test": "node --test tests/*.test.js"
+  }
+}

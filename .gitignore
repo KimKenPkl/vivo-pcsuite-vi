@@ -1,0 +1,38 @@
+# Phụ thuộc
+node_modules/
+package-lock.json
+
+# Tệp tạm khi vá asar
+*.asar.tmp
+app.asar.tmp
+
+# Báo cáo sinh ra khi chạy audit
+missing_new.json
+reports/
+debug.log
+release/
+dist/
+*.zip
+
+# Hệ điều hành / trình soạn thảo
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
+*.swp
+
+# Bản sao lưu cá nhân
+*.bak
+*.bak_vi
+*.orig
+_backup/
+_backup_auto/
+_backup_mirror/
+_vi_backup/
+
+# Không bao giờ commit tệp gốc của vivo
+*.exe
+*.dll
+*.asar
+*.qm

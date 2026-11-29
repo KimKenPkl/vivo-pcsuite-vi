@@ -1,0 +1,20 @@
+{
+  "dialogSelectWeekdays": "Chọn ngày",
+  "dialogWechatInactiveWarning": "Kênh WeChat cần kích hoạt lại mỗi 24 giờ. Vui lòng gửi tin nhắn cho bot trên kênh này trước khi tạo.",
+  "toastNameRequired": "Vui lòng nhập tên tác vụ",
+  "toastMessageRequired": "Vui lòng nhập nội dung tin nhắn",
+  "toastDeliveryChannelUnsupported": "{{0}} chưa hỗ trợ gửi theo lịch",
+  "weekdayMon": "T2",
+  "weekdayTue": "T3",
+  "weekdayWed": "T4",
+  "weekdayThu": "T5",
+  "weekdayFri": "T6",
+  "weekdaySat": "T7",
+  "weekdaySun": "CN",
+  "scheduleEverySecond": "Mỗi {{0}} giây",
+  "scheduleEveryMinute": "Mỗi {{0}} phút",
+  "scheduleEveryHour": "Mỗi {{0}} giờ",
+  "scheduleEveryDay": "Mỗi {{0}} ngày",
+  "modelAuto": "Tự động",
+  "dialogWechatInfo": "Kênh WeChat cần kích hoạt lại mỗi 24 giờ. Nếu không gửi tin nhắn cho WeChat ClawBot trong khoảng này, tác vụ định kỳ có thể không được gửi tới WeChat."
+}

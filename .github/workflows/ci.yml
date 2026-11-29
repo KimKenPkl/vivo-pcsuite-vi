@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Kiểm tra repo
+    runs-on: windows-latest
+
+    steps:
+      - name: Lấy mã nguồn
+        uses: actions/checkout@v4
+
+      - name: Cài Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Kiểm tra cú pháp JSON/JS và độ phủ bản dịch
+        run: node tools/validate.js --verbose
+
+      - name: Kiểm thử ASAR và khôi phục bản vá
+        run: npm test
+
+      - name: Chặn tệp nhị phân của vivo bị commit nhầm
+        shell: pwsh
+        run: |
+          $bad = Get-ChildItem -Recurse -File -Include *.exe,*.dll,*.asar,*.qm |
+            Where-Object { $_.FullName -notmatch '\\\.git\\' }
+          if ($bad) {
+            $bad | ForEach-Object { Write-Host "::error file=$($_.FullName)::Không được commit tệp nhị phân của vivo" }
+            exit 1
+          }
+          Write-Host "Không có tệp nhị phân nào bị commit."

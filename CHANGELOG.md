@@ -9,9 +9,14 @@ Bản làm lại toàn diện để có thể công bố công khai.
 
 ### Thêm mới
 
-- **Module Việt hoá VClaw AI** (`core/vclaw/`): bổ sung 4 tệp locale còn thiếu
-  (`agents.json`, `dashboard.json`, `setup.json`, `clawh5.json`) và 18 khoá còn
-  thiếu trong `cron.json`, đồng thời chuyển `language` sang `vi_VN`.
+- **Module Việt hoá VClaw AI** (`core/vclaw/`): bổ sung overlay cho 6 namespace,
+  đủ 14 namespace/1.164 khoá, nhúng lại locale renderer và vá các điểm chọn
+  `vi_VN` trong `app.asar`; không sửa `settings.json` hay `openclaw.asar`.
+- **PC từ xa (vivoControl)** (`core/vivocontrol/`): chọn locale hãng `vvi`,
+  chuẩn hoá NFC và vá các chuỗi UI nội địa đã kiểm chứng, không thay đổi xác thực
+  hoặc payload điều khiển.
+- **Bộ cài một EXE** (`installer/`, `scripts/`): payload mã nguồn có kiểm SHA-256,
+  hỗ trợ cài/kiểm tra/khôi phục, không chứa bộ cài hoặc tệp nhị phân của vivo.
 - **Bộ công cụ kiểm tra** (`tools/`):
   - `validate.js` — kiểm tra JSON/JS, độ phủ bản dịch, placeholder, chữ Hán sót.
   - `audit_main.js` — quét `app.asar` tìm chuỗi UI tiếng Trung còn sót.
@@ -34,8 +39,9 @@ Bản làm lại toàn diện để có thể công bố công khai.
   bản nội địa Trung Quốc báo lỗi khi khởi động. Vì vậy dự án giữ kiến trúc
   inject vào bundle `zh_CN` + runtime hook, nhưng dùng locale `vi_VN` chính thức
   làm nguồn tham chiếu.
-- VClaw đọc locale từ thư mục thật `resources/locales/vi_VN`, không nằm trong asar,
-  nên chỉ cần hợp nhất JSON — không phải đóng gói lại 217 MB.
+- VClaw dùng đồng thời locale trên đĩa và locale nhúng trong renderer; vì vậy cần
+  hợp nhất JSON và repack `app.asar` của VClaw. Bản vá không đóng gói lại mô hình
+  AI, không sửa `openclaw.asar` và không thay đổi cấu hình cá nhân.
 
 ## [1.x] — Bản cộng đồng
 

@@ -31,6 +31,6 @@
     "patch:vclaw:dry": "node core/vclaw/patch_vclaw.js --dry-run",
     "patch:remote": "node core/vivocontrol/patch_vivocontrol.js",
     "patch:remote:dry": "node core/vivocontrol/patch_vivocontrol.js --dry-run",
-    "test": "node --test tests/*.test.js"
+    "test": "node --test tests/asar.test.js tests/module_patch.test.js"
   }
 }
